@@ -1,0 +1,7 @@
+import("libm3")
+import("libsio")
+import("linkedhashmap")
+import("stable")
+
+implementation("Main")
+program("Main")

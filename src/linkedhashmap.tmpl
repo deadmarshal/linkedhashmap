@@ -1,0 +1,22 @@
+local readonly proc _build_linkedhashmap(name,key,value,visibility) is
+  local entry = name & "Entry"
+ % local slist = entry & "SinglyLinkedList"
+  local hm = name & "LinkedHashMap"
+
+  build_generic_intf(entry,"Entry",[key,value],HIDDEN)
+  build_generic_impl(entry,"Entry",[key])
+  
+%  singlyLinkedList(entry,entry)
+
+  build_generic_intf(hm,"LinkedHashMap",[key,value],visibility)
+  build_generic_impl(hm,"LinkedHashMap",[key,value,entry])  
+end
+
+readonly proc linkedhashmap(name,key,value) is
+  _build_linkedhashmap(name,key,value,HIDDEN)
+end
+
+readonly proc Linkedhashmap(name,key,value) is
+  _build_linkedhashmap(name,key,value,VISIBLE)
+end
+
